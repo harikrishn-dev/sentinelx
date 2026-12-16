@@ -1,0 +1,35 @@
+services:
+  sentinelx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinelx-soc
+    ports:
+      - "8000:8000"
+    environment:
+      - SENTINELX_DATABASE_URL=${SENTINELX_DATABASE_URL:-sqlite:////app/sentinelx.db}
+    volumes:
+      - sentinelx_data:/app/data_store
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: sentinelx-postgres
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: sentinelx
+      POSTGRES_PASSWORD: sentinelx_dev_password
+      POSTGRES_DB: sentinelx
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  sentinelx_data:
+  postgres_data:
