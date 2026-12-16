@@ -1,0 +1,19 @@
+{
+  "scenario_id": "operation_midnight_pivot",
+  "title": "Operation Midnight Pivot (Synthetic SOC Simulation)",
+  "is_simulated": true,
+  "safety_notice": "100% synthetic telemetry using RFC 5737 documentation IPs and RFC 2606 .example domains.",
+  "stages": [
+    "1. External SSH brute-force attack from 198.51.100.77 against bastion-lnx-01 (T1110.001)",
+    "2. Compromised ops_admin login, root sudo /etc/shadow access & backdoor account creation (T1548.003, T1136.001)",
+    "3. Lateral pivot to win-fin-ws04 with encoded PowerShell, certutil ingress transfer & LSASS memory dump (T1059.001, T1105, T1003.001)",
+    "4. Non-standard port 4444 C2 beacon & high-entropy DNS tunneling to c2-sync.malicious-sim.example (T1571, T1071.004)",
+    "5. High-volume outbound exfiltration (~18.5 MB) plus a stealthy off-hours port-443 egress anomaly for ML evaluation (T1041)"
+  ],
+  "counts": {
+    "linux_auth_lines": 58,
+    "sysmon_records": 51,
+    "suricata_records": 47,
+    "zeek_records": 102
+  }
+}
