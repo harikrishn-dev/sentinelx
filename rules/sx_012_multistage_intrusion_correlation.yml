@@ -1,0 +1,38 @@
+title: Multi-Stage Intrusion Chain Correlated Within 30-Minute Window
+id: sx-012-multistage-correlation
+status: stable
+level: critical
+author: SentinelX Detection Engineering
+description: Correlates 2 or more distinct high-severity security detections (brute force, privilege escalation, encoded PowerShell, LSASS access, C2 beacon, or exfiltration) sharing a common host, user, or IP within 30 minutes.
+logsource:
+  category: correlation
+correlation:
+  rules:
+    - sx-001-ssh-brute-force
+    - sx-002-linux-sudo-sensitive
+    - sx-004-encoded-powershell
+    - sx-005-certutil-ingress
+    - sx-006-lsass-credential-dump
+    - sx-007-nonstandard-c2-port
+    - sx-009-dns-tunneling
+    - sx-010-large-outbound-exfil
+  min_distinct_rules: 2
+  timeframe_seconds: 1800
+  join_on:
+    - hosts
+    - users
+    - src_ips
+    - dst_ips
+tags:
+  - attack.credential-access
+  - attack.execution
+  - attack.command-and-control
+  - attack.exfiltration
+  - attack.t1110.001
+  - attack.t1059.001
+  - attack.t1041
+falsepositives:
+  - Authorized red-team / purple-team adversary emulation exercises running against test hosts.
+test_cases:
+  positive: []
+  negative: []

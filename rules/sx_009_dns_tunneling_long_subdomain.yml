@@ -1,0 +1,30 @@
+title: Suspicious High-Entropy Long Subdomain DNS Tunneling Activity
+id: sx-009-dns-tunneling
+status: stable
+level: high
+author: SentinelX Detection Engineering
+description: Detects repeated DNS queries containing unusually long hexadecimal or encoded subdomain labels (>= 24 chars) within 5 minutes, indicative of DNS tunneling or C2 signaling.
+logsource:
+  category: dns
+detection:
+  selection:
+    domain|re: "^[a-f0-9]{24,}\\."
+  condition: selection
+threshold:
+  count: 4
+  timeframe_seconds: 300
+  group_by:
+    - src_ip
+tags:
+  - attack.command-and-control
+  - attack.t1071.004
+falsepositives:
+  - Content delivery networks (CDNs), antivirus cloud lookup hashes, or DKIM/DMARC verification queries.
+test_cases:
+  positive:
+    - {id: 1, timestamp: "2026-12-16T02:18:30Z", source_type: zeek, event_category: dns, src_ip: "10.24.10.44", domain: "a9f4c2e18b7d60f3e2a19c8d7b6a5f40.c2-sync.malicious-sim.example"}
+    - {id: 2, timestamp: "2026-12-16T02:18:38Z", source_type: zeek, event_category: dns, src_ip: "10.24.10.44", domain: "a9f4c2e18b7d60f3e2a19c8d7b6a5f41.c2-sync.malicious-sim.example"}
+    - {id: 3, timestamp: "2026-12-16T02:18:46Z", source_type: zeek, event_category: dns, src_ip: "10.24.10.44", domain: "a9f4c2e18b7d60f3e2a19c8d7b6a5f42.c2-sync.malicious-sim.example"}
+    - {id: 4, timestamp: "2026-12-16T02:18:54Z", source_type: zeek, event_category: dns, src_ip: "10.24.10.44", domain: "a9f4c2e18b7d60f3e2a19c8d7b6a5f43.c2-sync.malicious-sim.example"}
+  negative:
+    - {id: 9, timestamp: "2026-12-16T10:00:00Z", source_type: zeek, event_category: dns, src_ip: "10.24.10.11", domain: "api.corp-internal.example"}

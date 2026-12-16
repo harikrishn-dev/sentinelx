@@ -1,0 +1,28 @@
+title: Suspicious Sudo Privilege Escalation Accessing Credential Files
+id: sx-002-linux-sudo-sensitive
+status: stable
+level: high
+author: SentinelX Detection Engineering
+description: Detects sudo commands attempting to read sensitive Linux credential or authorization files such as /etc/shadow or /etc/sudoers.
+logsource:
+  product: linux_auth
+  category: authentication
+detection:
+  selection:
+    event_action: sudo_command
+    command_line|contains:
+      - /etc/shadow
+      - /etc/sudoers
+      - /root/.ssh
+  condition: selection
+tags:
+  - attack.privilege-escalation
+  - attack.defense-evasion
+  - attack.t1548.003
+falsepositives:
+  - Authorized security compliance scanners or host configuration audits.
+test_cases:
+  positive:
+    - {source_type: linux_auth, event_category: authentication, event_action: sudo_command, user_name: ops_admin, host_name: bastion-lnx-01, command_line: "/bin/bash -c 'cat /etc/shadow'"}
+  negative:
+    - {source_type: linux_auth, event_category: authentication, event_action: sudo_command, user_name: alice, host_name: bastion-lnx-01, command_line: "/usr/bin/systemctl status nginx"}

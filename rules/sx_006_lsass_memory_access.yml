@@ -1,0 +1,26 @@
+title: Suspicious LSASS Memory Access or Credential Dump Utility
+id: sx-006-lsass-credential-dump
+status: stable
+level: critical
+author: SentinelX Detection Engineering
+description: Detects process access targeting lsass.exe or execution of memory-dump utilities like procdump against LSASS for credential harvesting.
+logsource:
+  product: sysmon
+  category: process
+detection:
+  selection:
+    command_line|contains:
+      - lsass.exe
+      - lsass.dmp
+      - sekurlsa
+  condition: selection
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+falsepositives:
+  - Legitimate EDR/antivirus telemetry agents inspecting LSASS (filter by signed vendor image paths in production).
+test_cases:
+  positive:
+    - {source_type: sysmon, event_category: process, process_name: procdump64.exe, command_line: "procdump64.exe -ma lsass.exe lsass.dmp"}
+  negative:
+    - {source_type: sysmon, event_category: process, process_name: svchost.exe, command_line: "svchost.exe -k netsvcs"}

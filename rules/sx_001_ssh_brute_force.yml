@@ -1,0 +1,35 @@
+title: Repeated SSH Authentication Failures (Brute Force)
+id: sx-001-ssh-brute-force
+status: stable
+level: high
+author: SentinelX Detection Engineering
+description: Detects 5 or more failed SSH login attempts from the same source IP within 5 minutes, indicating credential stuffing or password brute-forcing.
+logsource:
+  product: linux_auth
+  category: authentication
+detection:
+  selection:
+    event_action: ssh_login_failed
+    outcome: failure
+  condition: selection
+threshold:
+  count: 5
+  timeframe_seconds: 300
+  group_by:
+    - src_ip
+tags:
+  - attack.credential-access
+  - attack.t1110.001
+falsepositives:
+  - Automated CI/CD or configuration management tools with expired SSH keys.
+  - Users repeatedly mistyping passwords behind a shared corporate NAT gateway.
+test_cases:
+  positive:
+    - {id: 1, timestamp: "2026-12-16T02:10:00Z", source_type: linux_auth, event_category: authentication, event_action: ssh_login_failed, outcome: failure, src_ip: "198.51.100.77", host_name: bastion-lnx-01, user_name: root}
+    - {id: 2, timestamp: "2026-12-16T02:10:05Z", source_type: linux_auth, event_category: authentication, event_action: ssh_login_failed, outcome: failure, src_ip: "198.51.100.77", host_name: bastion-lnx-01, user_name: root}
+    - {id: 3, timestamp: "2026-12-16T02:10:10Z", source_type: linux_auth, event_category: authentication, event_action: ssh_login_failed, outcome: failure, src_ip: "198.51.100.77", host_name: bastion-lnx-01, user_name: admin}
+    - {id: 4, timestamp: "2026-12-16T02:10:15Z", source_type: linux_auth, event_category: authentication, event_action: ssh_login_failed, outcome: failure, src_ip: "198.51.100.77", host_name: bastion-lnx-01, user_name: ops_admin}
+    - {id: 5, timestamp: "2026-12-16T02:10:20Z", source_type: linux_auth, event_category: authentication, event_action: ssh_login_failed, outcome: failure, src_ip: "198.51.100.77", host_name: bastion-lnx-01, user_name: ops_admin}
+  negative:
+    - {id: 10, timestamp: "2026-12-16T09:00:00Z", source_type: linux_auth, event_category: authentication, event_action: ssh_login_failed, outcome: failure, src_ip: "10.24.10.11", host_name: bastion-lnx-01, user_name: alice}
+    - {id: 11, timestamp: "2026-12-16T09:00:10Z", source_type: linux_auth, event_category: authentication, event_action: ssh_login_success, outcome: success, src_ip: "10.24.10.11", host_name: bastion-lnx-01, user_name: alice}

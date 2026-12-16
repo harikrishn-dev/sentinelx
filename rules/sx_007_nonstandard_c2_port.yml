@@ -1,0 +1,26 @@
+title: Unexpected Outbound Connection to Common C2 Non-Standard Port
+id: sx-007-nonstandard-c2-port
+status: stable
+level: high
+author: SentinelX Detection Engineering
+description: Detects outbound TCP connections to commonly abused non-standard command-and-control ports (4444, 1337, 9001, 5555).
+logsource:
+  category: network
+detection:
+  selection:
+    dst_port:
+      - 4444
+      - 1337
+      - 9001
+      - 5555
+  condition: selection
+tags:
+  - attack.command-and-control
+  - attack.t1571
+falsepositives:
+  - Authorized developer test listeners or Selenium Grid (port 4444) in isolated QA networks.
+test_cases:
+  positive:
+    - {source_type: sysmon, event_category: network, src_ip: "10.24.10.44", dst_ip: "203.0.113.42", dst_port: 4444, protocol: tcp}
+  negative:
+    - {source_type: zeek, event_category: network, src_ip: "10.24.10.11", dst_ip: "10.24.20.12", dst_port: 443, protocol: tcp}

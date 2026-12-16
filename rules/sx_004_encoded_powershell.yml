@@ -1,0 +1,33 @@
+title: Encoded or Hidden PowerShell Command Execution
+id: sx-004-encoded-powershell
+status: stable
+level: critical
+author: SentinelX Detection Engineering
+description: Detects PowerShell execution with Base64-encoded commands or hidden window flags, commonly used for obfuscated staging and post-exploitation.
+logsource:
+  product: sysmon
+  category: process
+detection:
+  selection_proc:
+    process_name|endswith:
+      - powershell.exe
+      - pwsh.exe
+  selection_flags:
+    command_line|contains:
+      - -EncodedCommand
+      - -enc 
+      - -W Hidden
+      - -WindowStyle Hidden
+  condition: selection_proc and selection_flags
+tags:
+  - attack.execution
+  - attack.defense-evasion
+  - attack.t1059.001
+  - attack.t1027
+falsepositives:
+  - Legacy enterprise endpoint management agents or SCCM deployment scripts using encoded PowerShell.
+test_cases:
+  positive:
+    - {source_type: sysmon, event_category: process, process_name: powershell.exe, command_line: "powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgA"}
+  negative:
+    - {source_type: sysmon, event_category: process, process_name: powershell.exe, command_line: "powershell.exe -Command Get-Date"}

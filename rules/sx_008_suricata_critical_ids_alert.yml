@@ -1,0 +1,26 @@
+title: High or Critical Suricata Perimeter IDS Alert
+id: sx-008-suricata-ids-alert
+status: stable
+level: critical
+author: SentinelX Detection Engineering
+description: Elevates high or critical severity Suricata EVE IDS signature matches for immediate SOC triage and entity correlation.
+logsource:
+  product: suricata
+  category: alert
+detection:
+  selection:
+    event_action: ids_alert
+    severity:
+      - critical
+      - high
+  condition: selection
+tags:
+  - attack.command-and-control
+  - attack.t1071.001
+falsepositives:
+  - Noisy perimeter IDS signatures triggered by vulnerability scanners or benign custom protocols.
+test_cases:
+  positive:
+    - {source_type: suricata, event_category: alert, event_action: ids_alert, severity: critical, src_ip: "10.24.10.44", dst_ip: "203.0.113.42", command_line: "ET MALWARE Simulated C2 Beacon"}
+  negative:
+    - {source_type: suricata, event_category: dns, event_action: dns_query, severity: info, domain: "api.corp-internal.example"}

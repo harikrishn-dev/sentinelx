@@ -1,0 +1,25 @@
+title: Suspicious C2 Domain or Staging URL Observed in Telemetry
+id: sx-011-suspicious-c2-staging
+status: stable
+level: high
+author: SentinelX Detection Engineering
+description: Detects network or DNS telemetry matching known staged payload download paths or simulated malicious C2 domains.
+logsource:
+  category: network
+detection:
+  selection_url:
+    url|contains:
+      - /stage/update.bin
+      - /beacon/checkin
+  condition: selection_url
+tags:
+  - attack.command-and-control
+  - attack.t1105
+  - attack.t1071.001
+falsepositives:
+  - Legitimate internal software updaters using matching URL paths (verify domain reputation and host context).
+test_cases:
+  positive:
+    - {source_type: suricata, event_category: network, src_ip: "10.24.10.44", dst_ip: "203.0.113.42", url: "http://c2-sync.malicious-sim.example/stage/update.bin"}
+  negative:
+    - {source_type: suricata, event_category: network, src_ip: "10.24.10.11", dst_ip: "10.24.20.12", url: "http://updates.ubuntu-mirror.example/apt/InRelease"}

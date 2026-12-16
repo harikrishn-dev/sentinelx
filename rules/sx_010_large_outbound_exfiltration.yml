@@ -1,0 +1,23 @@
+title: Large Outbound Network Data Transfer (Potential Exfiltration)
+id: sx-010-large-outbound-exfil
+status: stable
+level: high
+author: SentinelX Detection Engineering
+description: Detects a single network connection transferring more than 10 MB outbound from an internal host, which may indicate bulk data exfiltration over a C2 or external channel.
+logsource:
+  product: zeek
+  category: network
+detection:
+  selection:
+    bytes_sent|gt: 10000000
+  condition: selection
+tags:
+  - attack.exfiltration
+  - attack.t1041
+falsepositives:
+  - Scheduled cloud backups, CI/CD artifact uploads, or large file transfers to approved SaaS endpoints.
+test_cases:
+  positive:
+    - {source_type: zeek, event_category: network, src_ip: "10.24.10.44", dst_ip: "203.0.113.42", dst_port: 4444, bytes_sent: 18500000}
+  negative:
+    - {source_type: zeek, event_category: network, src_ip: "10.24.10.11", dst_ip: "10.24.20.12", dst_port: 443, bytes_sent: 4200}

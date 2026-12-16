@@ -1,0 +1,23 @@
+title: Suspicious Local Linux Account Creation
+id: sx-003-linux-account-created
+status: stable
+level: medium
+author: SentinelX Detection Engineering
+description: Detects creation of a new local Linux user account via useradd, which adversaries frequently use to establish persistence after initial access.
+logsource:
+  product: linux_auth
+  category: authentication
+detection:
+  selection:
+    event_action: user_created
+  condition: selection
+tags:
+  - attack.persistence
+  - attack.t1136.001
+falsepositives:
+  - Planned IT onboarding or automated provisioning scripts on newly built servers.
+test_cases:
+  positive:
+    - {source_type: linux_auth, event_category: authentication, event_action: user_created, user_name: svc_backup_tmp, host_name: bastion-lnx-01}
+  negative:
+    - {source_type: linux_auth, event_category: authentication, event_action: ssh_login_success, user_name: alice, host_name: bastion-lnx-01}

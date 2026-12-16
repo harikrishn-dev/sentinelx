@@ -1,0 +1,91 @@
+{
+  "type": "bundle",
+  "id": "bundle--9a3d1f02-4b88-4c11-9a10-sentinelx0001",
+  "objects": [
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--11111111-1111-4111-8111-111111111111",
+      "created": "2026-12-10T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "Simulated SSH Brute-Force Origin IP (RFC 5737 TEST-NET-2)",
+      "description": "Synthetic threat indicator representing an external SSH credential-stuffing host used in Operation Midnight Pivot simulation.",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[ipv4-addr:value = '198.51.100.77']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "confidence": 85,
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "T1110.001", "url": "https://attack.mitre.org/techniques/T1110/001/"}
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--22222222-2222-4222-8222-222222222222",
+      "created": "2026-12-12T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "Simulated C2 Infrastructure IP (RFC 5737 TEST-NET-3)",
+      "description": "Synthetic C2 endpoint IP observed receiving non-standard port 4444 beacons and outbound data transfers in simulation.",
+      "indicator_types": ["command-and-control"],
+      "pattern": "[ipv4-addr:value = '203.0.113.42']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "confidence": 92,
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "T1571", "url": "https://attack.mitre.org/techniques/T1571/"}
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--33333333-3333-4333-8333-333333333333",
+      "created": "2026-12-11T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "Simulated C2 Domain (RFC 2606 .example)",
+      "description": "Synthetic C2 domain used for simulated DNS tunneling and HTTP payload staging.",
+      "indicator_types": ["command-and-control"],
+      "pattern": "[domain-name:value = 'c2-sync.malicious-sim.example']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "confidence": 88,
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "T1071.004", "url": "https://attack.mitre.org/techniques/T1071/004/"}
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--44444444-4444-4444-8444-444444444444",
+      "created": "2026-12-13T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "Simulated Staged Payload SHA-256",
+      "description": "Synthetic SHA-256 hash associated with a simulated post-exploitation utility dropped during Operation Midnight Pivot.",
+      "indicator_types": ["malicious-activity"],
+      "pattern": "[file:hashes.'SHA-256' = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "confidence": 75,
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "T1105", "url": "https://attack.mitre.org/techniques/T1105/"}
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--55555555-5555-4555-8555-555555555555",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-15T00:00:00.000Z",
+      "name": "Simulated Exfiltration Staging URL",
+      "description": "Synthetic HTTP drop URL used to test URL indicator matching and source attribution.",
+      "indicator_types": ["exfiltration"],
+      "pattern": "[url:value = 'http://c2-sync.malicious-sim.example/stage/update.bin']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-01T00:00:00Z",
+      "confidence": 80,
+      "external_references": [
+        {"source_name": "mitre-attack", "external_id": "T1041", "url": "https://attack.mitre.org/techniques/T1041/"}
+      ]
+    }
+  ]
+}
